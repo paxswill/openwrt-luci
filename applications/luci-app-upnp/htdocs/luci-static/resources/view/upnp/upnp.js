@@ -173,6 +173,10 @@ return view.extend({
 			_('Report maximum upload speed in kByte/s'));
 		o.depends('enable_upnp', '1');
 
+		o = s.taboption('advanced', form.Flag, 'allow_private_external_ip', _('Allow private external IPv4'),
+			_('Allow the external IPv4 address to be in one of the private reserved ranges'));
+		o.default = '0';
+
 		s.taboption('advanced', form.Flag, 'use_stun', _('Use %s', 'Use %s (%s = STUN)')
 				.format('<a href="https://en.wikipedia.org/wiki/STUN" target="_blank" rel="noreferrer"><abbr title="Session Traversal Utilities for NAT">STUN</abbr></a>'),
 			_('To detect the public IPv4 address for unrestricted full-cone/one-to-one NATs'));
