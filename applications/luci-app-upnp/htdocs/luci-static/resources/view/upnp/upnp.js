@@ -5,6 +5,7 @@
 'require uci';
 'require rpc';
 'require form';
+'require tools.widgets as widgets';
 
 const callInitAction = rpc.declare({
 	object: 'luci',
@@ -149,6 +150,20 @@ return view.extend({
 		o.default = '1';
 		o.rmempty = false;
 		o.depends('enable_upnp', '1');
+
+		o = s.taboption('setup', widgets.NetworkSelect, 'external_iface', _('External interface'),
+			_('The external network interface name. If not set it will be selected automatically.'));
+		o.multiple = false;
+		o.nocreate = true;
+		o.rmempty = false;
+		o.optional = true;
+
+		o = s.taboption('setup', widgets.NetworkSelect, 'internal_iface', _('Internal interfaces'),
+			_('The internal network interfaces to listen on.'));
+		o.multiple = true;
+		o.nocreate = true;
+		o.rmempty = false;
+		o.optional = false;
 
 		o = s.taboption('setup', form.Value, 'download', _('Download speed'),
 			_('Report maximum download speed in kByte/s'));
